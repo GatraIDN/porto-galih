@@ -10,10 +10,9 @@ const brands = [ // gambar, nama, nomor peran, ringkasan, tugas, angka
   ["biosoop.webp", "Biosoop", 0, "Saya menangani periklanan untuk Biosoop.", adTasks],
   ["yoajung.webp", "Yoajung", 0, "Saya menangani periklanan untuk Yoajung.", adTasks],
 ];
-const duties = [ // langkah harian per peran, urutannya sama dengan roles
+const duties = [ // langkah harian di agensi, urutannya sama dengan roles
   [["Periksa", "Melihat belanja dan hasil iklan hari sebelumnya."], ["Bandingkan", "Menilai klik, pesanan, dan ROAS tiap iklan."], ["Sesuaikan", "Mengubah anggaran, target, atau materi."], ["Catat", "Menulis perubahan dan hasilnya."]],
   [["Kumpulkan", "Menarik data penjualan dari dasbor toko."], ["Rapikan", "Memeriksa angka dan menyamakan format."], ["Bandingkan", "Melihat perubahan antarperiode."], ["Laporkan", "Merangkum temuan untuk tim."]],
-  [["Stok", "Menyamakan stok toko dengan gudang."], ["Pesanan", "Memeriksa pesanan dari tiga marketplace."], ["Iklan dan promo", "Mengatur anggaran, voucher, dan flash sale."], ["Pendapatan", "Memeriksa dana cair, potongan, dan laporan."]],
 ];
 const proofs = [ // judul tombol, keterangan, angka
   ["Brand A, Shopee 12.12", "Brand A, 12 Desember 2026", [["Penjualan", "Rp336,1 juta"], ["Pesanan", "1.153"], ["Pengunjung", "54.586"], ["Konversi pesanan", "1,23%"]]],
@@ -57,11 +56,11 @@ const ads = [["Iklan pencarian","#2f8fe0"],["Iklan video","#e0457b"],["Iklan LIV
 const chats = [
   ["Apa pekerjaan Anda?", "Saya menangani digital marketing dan e-commerce BALLOP Indonesia. Saya juga pernah menangani beberapa brand di agensi Bizhive.", "ballop"],
   ["Apa saja keahlian Anda?", "Marketplace, iklan digital, media sosial, materi promosi, serta pengelolaan kreator. Rinciannya dapat Anda lihat di sini.", "keahlian"],
-  ["Brand apa saja yang sudah Anda tangani?", "Ballop, Black Rouge, Modrína, Seoul Studio, Eagle, Biosoop, dan Yoajung.", "agensi"],
+  ["Brand apa saja yang sudah Anda tangani?", "Ballop, serta Black Rouge, Modrína, Seoul Studio, Eagle, Biosoop, dan Yoajung di agensi Bizhive.", "ballop"],
   ["Bagaimana cara menghubungi Anda?", 'Silakan hubungi saya lewat <a href="https://wa.me/6281915902719" target="_blank" rel="noopener">WhatsApp</a>, <a href="https://www.instagram.com/dgalihputra/" target="_blank" rel="noopener">Instagram</a>, atau <a href="mailto:akun.galih.putra@gmail.com">email</a>.'],
 ];
 const notes = [ // aplikasi, judul, isi
-  ["agensi", "Pengalaman agensi", "Lihat tujuh brand yang pernah saya tangani dan peran saya."],
+  ["agensi", "Pengalaman agensi", "Lihat enam brand yang saya tangani di Bizhive dan peran saya."],
   ["iklan", "Simulasi iklan", "Coba bagi anggaran dan kejar hasil terbaik."],
   ["chat", "Kontak", "Hubungi saya lewat WhatsApp, Instagram, atau email."],
 ];

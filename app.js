@@ -137,12 +137,13 @@ function brand(i) {
 }
 group("brands", brand); brand(0);
 
-put("filter", ["Semua", ...roles], r => `<button>${r}</button>`);
-put("wallb", brands, (b, i) => `<button data-brand="${i}">${pic(b)}<span>${roles[b[2]]}</span></button>`);
-const filter = i => { press("filter", i); [...$("wallb").children].forEach((c, n) => c.classList.toggle("dim", i > 0 && brands[n][2] !== i - 1)); };
+const agency = brands.filter(b => b[2] < 2), agencyRoles = roles.slice(0, 2); // Ballop di luar agensi
+put("filter", ["Semua", ...agencyRoles], r => `<button>${r}</button>`);
+put("wallb", agency, b => `<button data-brand="${brands.indexOf(b)}">${pic(b)}<span>${roles[b[2]]}</span></button>`);
+const filter = i => { press("filter", i); [...$("wallb").children].forEach((c, n) => c.classList.toggle("dim", i > 0 && agency[n][2] !== i - 1)); };
 group("filter", filter); filter(0);
 $("wallb").onclick = e => { const b = e.target.closest("[data-brand]"); if (b) { brand(+b.dataset.brand); open_("ballop"); } };
-put("duty", roles, r => `<button>${r}</button>`);
+put("duty", agencyRoles, r => `<button>${r}</button>`);
 const duty = i => { press("duty", i); put("steps", duties[i], ([t, d]) => `<li><b>${t}</b>${d}</li>`); };
 group("duty", duty); duty(0);
 $("run").innerHTML = [...brands, ...brands].map((b, i) => `<img src="img/brand/${b[0]}" alt="${i < brands.length ? b[1] : ""}">`).join("");
