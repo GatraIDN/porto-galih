@@ -20,14 +20,14 @@ function open_(id, focus = true) {
   if (!$("notifs").hidden) panel();
   const w = $(id), fresh = !w.classList.contains("on");
   w.classList.add("on"); w.style.zIndex = ++z;
-  if (fresh) { clamp(w); if (id === "ballop") count(); }
+  if (fresh) clamp(w);
   if (focus) w.focus({ preventScroll: true });
   mark();
 }
 function close_(w) {
   w.classList.remove("on");
   mark();
-  (top_() || document.querySelector(`[data-dock=${w.id}]`)).focus({ preventScroll: true });
+  (top_() || document.querySelector(`${small.matches ? "[data-open" : "[data-dock"}=${w.id}]`)).focus({ preventScroll: true });
 }
 for (const w of wins) {
   const body = document.createElement("div"), bar = document.createElement("div");
@@ -61,10 +61,10 @@ addEventListener("resize", () => { wins.filter(w => w.classList.contains("on")).
 /* Isi */
 const tick = () => {
   const now = new Date();
-  $("clock").textContent = now.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
-  $("date").textContent = now.toLocaleDateString("id-ID", { weekday: "short", day: "numeric", month: "short" });
+  $("clock").textContent = now.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  $("date").textContent = now.toLocaleDateString("id-ID", small.matches ? { day: "numeric", month: "short" } : { weekday: "short", day: "numeric", month: "short" });
 };
-tick(); setInterval(tick, 5000);
+tick(); setInterval(tick, 1000);
 const net = () => { $("wifi").style.opacity = navigator.onLine ? 1 : .35; $("wifi").setAttribute("aria-label", navigator.onLine ? "Terhubung ke internet" : "Tidak ada internet"); };
 net(); addEventListener("online", net); addEventListener("offline", net);
 navigator.getBattery?.().then(b => { // persentase asli perangkat, bila peramban mengizinkan
@@ -113,28 +113,39 @@ const skill = i => {
 };
 group("skills", skill); skill(0);
 
-/* BALLOP */
-put("colors", shoes, ([, n, k]) => `<button style="--k:${k}" aria-label="Warna ${n}"></button>`);
-put("jobs", jobs, ([t]) => `<button>${t}</button>`);
-const color = i => { press("colors", i); $("shoe").src = `img/${shoes[i][0]}.jpg`; $("shoe").alt = `Sepatu padel BALLOP warna ${shoes[i][1]}`; };
-const job = i => { press("jobs", i); $("job").textContent = jobs[i][1]; };
-group("colors", color); group("jobs", job); color(0); job(0);
-const fig = $("shoe").parentElement;
-fig.onpointermove = e => {
-  if (calm.matches) return;
-  const r = fig.getBoundingClientRect();
-  $("shoe").style.transform = `rotateY(${((e.clientX - r.left) / r.width - .5) * 22}deg) rotateX(${(.5 - (e.clientY - r.top) / r.height) * 16}deg)`;
-};
-fig.onpointerleave = () => $("shoe").style.transform = "";
-function count() {
-  if (calm.matches) return;
-  const t0 = performance.now(), els = document.querySelectorAll("[data-n]");
-  (function f(t) {
-    const p = Math.min(1, Math.max(0, (t - t0) / 800));
-    els.forEach(e => e.textContent = Math.round(e.dataset.n * (1 - (1 - p) ** 3)));
-    if (p < 1) requestAnimationFrame(f);
-  })(t0);
+/* Profil kontak */
+put("hl", ["ballop", "agensi", "bukti"], id => `<button data-open="${id}"><svg aria-hidden="true"><use href="#app-${id}"/></svg>${$(id).dataset.t}</button>`);
+document.querySelectorAll("[data-copy]").forEach(b => {
+  const label = b.textContent;
+  b.onclick = async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Tersalin"; } catch { b.textContent = "Gagal menyalin"; }
+    setTimeout(() => b.textContent = label, 1800);
+  };
+});
+
+/* Brand: jendela Pengalaman dan Agensi */
+const pic = b => `<img src="img/brand/${b[0]}" alt="${b[1]}">`;
+put("brands", brands, b => `<button>${pic(b)}</button>`);
+function brand(i) {
+  press("brands", i);
+  const [src, name, role, text, tasks, nums = []] = brands[i], img = $("brandImg");
+  img.src = `img/brand/${src}`; img.alt = `Logo ${name}`;
+  if (!calm.matches) img.animate([{ opacity: 0, transform: "scale(.8)" }, { opacity: 1, transform: "none" }], { duration: 350, easing: "cubic-bezier(.2,1.3,.4,1)" });
+  $("brandName").textContent = name; $("brandRole").textContent = roles[role]; $("brandText").textContent = text;
+  put("brandTasks", tasks, t => `<li>${t}</li>`);
+  put("brandNums", nums, ([n, t]) => `<div><dt>${t}</dt><dd>${n}</dd></div>`);
 }
+group("brands", brand); brand(0);
+
+put("filter", ["Semua", ...roles], r => `<button>${r}</button>`);
+put("wallb", brands, (b, i) => `<button data-brand="${i}">${pic(b)}<span>${roles[b[2]]}</span></button>`);
+const filter = i => { press("filter", i); [...$("wallb").children].forEach((c, n) => c.classList.toggle("dim", i > 0 && brands[n][2] !== i - 1)); };
+group("filter", filter); filter(0);
+$("wallb").onclick = e => { const b = e.target.closest("[data-brand]"); if (b) { brand(+b.dataset.brand); open_("ballop"); } };
+put("duty", roles, r => `<button>${r}</button>`);
+const duty = i => { press("duty", i); put("steps", duties[i], ([t, d]) => `<li><b>${t}</b>${d}</li>`); };
+group("duty", duty); duty(0);
+$("run").innerHTML = [...brands, ...brands].map((b, i) => `<img src="img/brand/${b[0]}" alt="${i < brands.length ? b[1] : ""}">`).join("");
 
 /* Simulasi iklan: hasil tiap iklan melandai saat belanjanya naik */
 let demand = [[24, 3], [34, 6], [18, 3.5]];

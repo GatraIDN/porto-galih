@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=17">
 </head>
 <body>
 <canvas class="wall" id="wall" aria-hidden="true"></canvas>
@@ -35,8 +35,8 @@
     <div class="row"><button class="btn" data-open="ballop">Lihat pengalaman</button><button class="btn alt" data-open="chat">Hubungi saya</button></div></div>
   </div>
   <button class="card" data-open="keahlian"><strong>Platform penjualan</strong><span class="logos" id="market2"></span><span class="go">Lihat keahlian</span></button>
-  <button class="card" data-open="bukti"><strong>Brand yang sudah saya tangani</strong><span class="num">Rp336,1 juta</span><span>penjualan Shopee salah satu brand pada 12 Desember 2026</span></button>
-  <button class="card" data-open="ballop"><strong>Campaign akhir tahun</strong><span class="num">41 varian</span><span>BALLOP lolos campaign Shopee, Desember 2026</span></button>
+  <button class="card wide" data-open="agensi"><strong>7 brand yang pernah saya tangani</strong><span class="reel"><span id="run"></span></span></button>
+  <button class="card" data-open="ballop"><strong>Pengalaman</strong><span class="num">3 peran</span><span>Iklan, pelaporan penjualan, dan operasional penuh</span></button>
   <button class="card" data-open="iklan"><strong>Simulasi iklan</strong><span class="mini" aria-hidden="true"><i></i><i></i><i></i></span><span>Coba bagi anggaran seperti pekerjaan saya</span></button>
 </div>
 
@@ -47,7 +47,7 @@
     <div>
       <h2>Saya Galih Putra, digital marketer di bidang e-commerce.</h2>
       <p>Saya mengelola penjualan online BALLOP Indonesia, merek sepatu dan sportswear asal Korea, di Shopee, TikTok Shop, dan Tokopedia.</p>
-      <p>Pekerjaan saya mencakup iklan, promosi, stok, hingga laporan bulanan. Saya juga membangun dashboard sendiri agar data penjualan lebih mudah dibaca.</p>
+      <p>Saya juga pernah bekerja di agensi Bizhive. Pengalaman saya mencakup iklan, pelaporan penjualan, promosi, dan stok. Saya juga membangun dashboard sendiri agar data penjualan lebih mudah dibaca.</p>
       <ul class="logos" id="market" aria-label="Platform penjualan"></ul>
       <div class="row"><button class="btn" data-open="keahlian">Lihat keahlian</button><button class="btn alt" data-open="chat">Hubungi saya</button></div>
     </div>
@@ -60,23 +60,24 @@
   <div id="skill" aria-live="polite"></div>
 </section>
 
-<section class="win" id="ballop" data-t="Pengalaman" data-c="#2b3bff" style="--w:680px;--x:44%;--y:9%">
+<section class="win" id="ballop" data-t="Pengalaman" data-c="#2b3bff" style="--w:720px;--x:32%;--y:9%">
   <div class="shoe">
-    <figure><img id="shoe" src="img/hblue.jpg" alt="Sepatu padel BALLOP warna biru"></figure>
-    <div>
-      <h2>Digital marketing dan e-commerce, BALLOP Indonesia</h2>
-      <p>Saya memegang toko online merek ini di Shopee, TikTok Shop, dan Tokopedia. Pilih tugas untuk melihat rinciannya.</p>
-      <div class="row" id="colors" role="group" aria-label="Warna sepatu"></div>
-      <div class="tabs" id="jobs" role="group" aria-label="Tugas"></div>
-      <p class="job" id="job" aria-live="polite"></p>
-    </div>
+    <figure><img id="brandImg" alt=""></figure>
+    <div aria-live="polite"><span class="role" id="brandRole"></span><h2 id="brandName"></h2><p id="brandText"></p><ul class="tasks" id="brandTasks"></ul></div>
   </div>
-  <dl class="nums">
-    <div><dt>varian lolos campaign akhir tahun Shopee</dt><dd data-n="41">41</dd></div>
-    <div><dt>kreator di daftar kandidat affiliate</dt><dd data-n="200">200</dd></div>
-    <div><dt>produk aktif yang stoknya cocok dengan gudang</dt><dd data-n="48">48</dd></div>
-  </dl>
-  <small>Rekap kerja Desember 2026. Stok dicek 22 Desember 2026.</small>
+  <dl class="nums" id="brandNums"></dl>
+  <div class="pick" id="brands" role="group" aria-label="Pilih brand"></div>
+</section>
+
+<section class="win" id="agensi" data-t="Agensi" data-c="#ffb21f" style="--w:760px;--x:26%;--y:8%">
+  <h2>Pengalaman saya di agensi Bizhive</h2>
+  <p>Bekerja di agensi melatih saya berpindah antara brand yang berbeda karakter, target, dan jadwal campaign.</p>
+  <h3>Brand yang pernah saya tangani</h3>
+  <div class="tabs" id="filter" role="group" aria-label="Saring brand menurut peran"></div>
+  <div class="wallb" id="wallb"></div>
+  <h3>Pekerjaan harian menurut peran</h3>
+  <div class="tabs" id="duty" role="group" aria-label="Pilih peran"></div>
+  <ol class="steps" id="steps" aria-live="polite"></ol>
 </section>
 
 <section class="win" id="bukti" data-t="Brand" data-c="#15111a" style="--w:860px;--x:24%;--y:8%">
@@ -84,7 +85,7 @@
   <div class="tabs" id="proofs" role="group" aria-label="Pilih brand"></div>
   <a class="shot" id="shot" target="_blank" rel="noopener"><img id="shotImg" alt=""></a>
   <dl class="facts" id="facts" aria-live="polite"></dl>
-  <small>Tangkapan layar dasbor penjual. Nama brand dan produk disamarkan. Klik gambar untuk memperbesar.</small>
+  <small>Tangkapan layar dasbor toko yang saya pantau. Nama brand dan produk disamarkan. Klik gambar untuk memperbesar.</small>
 </section>
 
 <section class="win" id="alat" data-t="Proyek" data-c="#7cc7ff" style="--w:520px;--x:40%;--y:14%">
@@ -113,6 +114,27 @@
   <small>Simulasi buatan, bukan data BALLOP.</small>
 </section>
 
+<section class="win prof" id="wa" data-t="WhatsApp" data-c="#22c15e" style="--w:400px;--x:48%;--y:10%;--p:#0b7a3b">
+  <div class="cover"></div><img class="face" src="img/galih-1.webp" alt="Foto Galih Putra">
+  <h2>Galih Putra</h2><p class="id">0819-1590-2719</p>
+  <div class="row"><a class="btn" href="https://wa.me/6281915902719?text=Halo%20Galih%2C%20saya%20melihat%20portofolio%20Anda." target="_blank" rel="noopener">Hubungi sekarang</a><button class="btn alt" data-copy="081915902719">Salin nomor</button></div>
+  <dl class="info"><div><dt>Info</dt><dd>Digital marketing dan e-commerce</dd></div><div><dt>Topik</dt><dd>Iklan, promosi, dan toko online</dd></div></dl>
+</section>
+
+<section class="win prof" id="ig" data-t="Instagram" data-c="#d32e88" style="--w:400px;--x:45%;--y:12%;--p:#b3246f">
+  <div class="cover"></div><img class="face" src="img/galih-1.webp" alt="Foto Galih Putra">
+  <h2>@dgalihputra</h2><p class="id">Galih Putra</p>
+  <div class="row"><a class="btn" href="https://ig.me/m/dgalihputra" target="_blank" rel="noopener">Hubungi sekarang</a><a class="btn alt" href="https://www.instagram.com/dgalihputra/" target="_blank" rel="noopener">Lihat profil</a></div>
+  <div class="hl" id="hl"></div>
+</section>
+
+<section class="win prof" id="gmail" data-t="Gmail" data-c="#ea4335" style="--w:400px;--x:42%;--y:14%;--p:#c5221f">
+  <div class="cover"></div><img class="face" src="img/galih-1.webp" alt="Foto Galih Putra">
+  <h2>Galih Putra</h2><p class="id">akun.galih.putra@gmail.com</p>
+  <div class="row"><a class="btn" href="mailto:akun.galih.putra@gmail.com?subject=Halo%20Galih">Hubungi sekarang</a><button class="btn alt" data-copy="akun.galih.putra@gmail.com">Salin email</button></div>
+  <dl class="info"><div><dt>Cocok untuk</dt><dd>Tawaran kerja, brief, dan dokumen</dd></div></dl>
+</section>
+
 <section class="win" id="chat" data-t="Kontak" data-c="#ffcf33" style="--w:500px;--x:46%;--y:9%">
   <h2 class="sr">Chat dengan Galih</h2>
   <div class="links"><a href="https://wa.me/6281915902719" target="_blank" rel="noopener"><b>WhatsApp</b>0819-1590-2719</a><a href="https://www.instagram.com/dgalihputra/" target="_blank" rel="noopener"><b>Instagram</b>@dgalihputra</a><a href="mailto:akun.galih.putra@gmail.com"><b>Email</b>akun.galih.putra@gmail.com</a></div>
@@ -124,9 +146,9 @@
 
 <nav class="dock" id="dock" aria-label="Jendela"></nav>
 <noscript><style>.win{display:block!important;position:static!important;margin:16px auto}body{overflow:auto!important}.dock{display:none}</style></noscript>
-<script src="data.js?v=12"></script>
-<script src="icons.js?v=12"></script>
-<script src="wall.js?v=12"></script>
-<script src="app.js?v=12"></script>
+<script src="data.js?v=17"></script>
+<script src="icons.js?v=17"></script>
+<script src="wall.js?v=17"></script>
+<script src="app.js?v=17"></script>
 </body>
 </html>

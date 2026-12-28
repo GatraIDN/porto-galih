@@ -29,6 +29,9 @@ const drawn = {
     <rect x="17" y="54" width="18" height="30" rx="5" fill="${g("sky")}"/><rect x="41" y="39" width="18" height="45" rx="5" fill="${g("violet")}"/><rect x="65" y="24" width="18" height="60" rx="5" fill="${g("red")}"/>
     <path d="M20 59v17M44 44v28M68 29v40" stroke="#fff" stroke-opacity=".55" stroke-width="2.5" stroke-linecap="round"/>
     <circle cx="31" cy="30" r="17" fill="#4d6b06" opacity=".25"/><circle cx="31" cy="28" r="17" fill="${g("sun")}"/><circle cx="31" cy="28" r="12.5" fill="none" stroke="#c96a00" stroke-opacity=".55" stroke-width="2"/><path d="m24 33 5-6 4 3 6-8M34 21.5h5.5V27" fill="none" stroke="#8a4300" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`],
+  agensi: ["sun", `${shade(50, 88, 38)}
+    <path d="M50 8 68 18v21L50 49 32 39V18z" fill="${g("paper")}"/><path d="M30 43 48 53v21L30 84 12 74V53z" fill="${g("red")}"/><path d="M70 43 88 53v21L70 84 52 74V53z" fill="${g("blue")}"/>
+    <path d="M50 8 68 18 50 28 32 18zM30 43 48 53 30 63 12 53zM70 43 88 53 70 63 52 53z" fill="#fff" opacity=".35"/><path d="M50 28v21M30 63v21M70 63v21" stroke="#120e16" stroke-opacity=".18" stroke-width="2"/>`],
   bukti: ["night", `${shade(50, 86, 36)}
     <rect x="14" y="18" width="66" height="62" rx="8" fill="${g("paper")}"/><path d="M14 32v-6c0-5 3-8 8-8h50c5 0 8 3 8 8v6z" fill="${g("red")}"/><circle cx="23" cy="25" r="2.5" fill="#fff"/><circle cx="31" cy="25" r="2.5" fill="#fff" opacity=".7"/>
     <path d="M22 70V60l12-8 11 6 13-16 14-3v31z" fill="${g("sky")}" opacity=".55"/><path d="m22 60 12-8 11 6 13-16 14-3" fill="none" stroke="#1538e0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
@@ -43,6 +46,10 @@ const drawn = {
     <path d="M37 25v-6c0-3 2-4 5-4h2c0-8 12-8 12 0h2c3 0 5 1 5 4v6c0 2-1 3-3 3H40c-2 0-3-1-3-3z" fill="${g("steel")}"/><circle cx="50" cy="16" r="2.5" fill="#5d667a"/>
     <circle cx="36" cy="40" r="5.5" fill="${g("green")}"/><circle cx="36" cy="55" r="5.5" fill="${g("green")}"/><circle cx="36" cy="70" r="4.5" fill="none" stroke="#a6aebd" stroke-width="2"/>
     <path d="m33.5 40 2 2 3-4M33.5 55l2 2 3-4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M47 40h20M47 55h15M47 70h18" stroke="#7b8498" stroke-width="4" stroke-linecap="round"/>`],
+  wa: ["wa", `<path d="M50 9a41 41 0 0 0-35 62L9 91l21-6A41 41 0 1 0 50 9z" fill="#fff"/><path d="M50 17a33 33 0 0 0-28 50l2 3-3 11 11-3 3 2a33 33 0 1 0 15-63z" fill="#22c15e"/>
+    <path d="M38 31c-2-1-4 0-5 1-3 3-4 7-2 12 5 12 13 20 25 24 5 2 10 0 12-4 1-2 1-4 0-5l-9-5c-1-1-2 0-3 1l-3 4c-7-3-11-7-14-13l3-4c1-1 1-2 0-3z" fill="#fff"/>`],
+  ig: ["ig", `<rect x="14" y="14" width="72" height="72" rx="22" fill="none" stroke="#fff" stroke-width="8"/><circle cx="50" cy="50" r="17" fill="none" stroke="#fff" stroke-width="8"/><circle cx="70" cy="30" r="5" fill="#fff"/>`],
+  gmail: ["paper", `<path d="M8 32v42c0 4 3 7 7 7h11V45z" fill="#4285f4"/><path d="M92 32v42c0 4-3 7-7 7H74V45z" fill="#34a853"/><path d="M26 27v20l24 18 24-18V27L50 45z" fill="#ea4335"/><path d="M8 32v3l18 13V27l-3-2c-6-5-15-1-15 7z" fill="#c5221f"/><path d="M92 32v3L74 48V27l3-2c6-5 15-1 15 7z" fill="#fbbc04"/>`],
   chat: ["sun", `${shade(48, 86, 34)}
     <path d="M27 17h36c9 0 15 6 15 14v12c0 8-6 14-15 14H39L26 68c-1 1-3 0-3-1V56c-6-2-10-7-10-13V31c0-8 6-14 14-14z" fill="${g("blue")}"/>
     <path d="M27 21h36c5 0 9 3 10 7H17c1-4 5-7 10-7z" fill="#fff" opacity=".28"/><circle cx="31" cy="37" r="4" fill="#fff"/><circle cx="45.5" cy="37" r="4" fill="#fff"/><circle cx="60" cy="37" r="4" fill="#fff"/>
@@ -51,6 +58,8 @@ const drawn = {
 };
 document.body.insertAdjacentHTML("afterbegin", `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   ${Object.entries(grads).map(([n, [a, b]]) => `<linearGradient id="i-${n}" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`).join("")}
+  <linearGradient id="i-wa" x2="0" y2="1"><stop stop-color="#5df07f"/><stop offset="1" stop-color="#12b34f"/></linearGradient>
+  <linearGradient id="i-ig" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#ffc64f"/><stop offset=".35" stop-color="#f5533d"/><stop offset=".65" stop-color="#d32e88"/><stop offset="1" stop-color="#6a45d8"/></linearGradient>
   <radialGradient id="i-shadow"><stop stop-color="#120e16" stop-opacity=".5"/><stop offset="1" stop-color="#120e16" stop-opacity="0"/></radialGradient>
   <linearGradient id="i-gloss" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
   <linearGradient id="i-rim" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".85"/><stop offset=".4" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#120e16" stop-opacity=".3"/></linearGradient>

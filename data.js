@@ -1,11 +1,19 @@
 // Semua isi yang sering berubah ada di sini.
-const jobs = [
-  ["Iklan berbayar", "Merencanakan dan mengoptimalkan Shopee Ads, TikTok GMV Max, dan Meta Ads."],
-  ["Anggaran", "Mengatur saldo dan belanja iklan setiap hari."],
-  ["Promosi", "Menyusun voucher, flash sale, dan promo LIVE."],
-  ["Halaman produk", "Memperbaiki halaman produk, kunjungan, dan tingkat konversi toko."],
-  ["Brief konten", "Menentukan kebutuhan konten dari hasil campaign sebelumnya."],
-  ["Laporan", "Merangkum penjualan, biaya iklan, dan langkah berikutnya."],
+const roles = ["Iklan", "Pelaporan penjualan", "Operasional penuh"];
+const adTasks = ["Menyiapkan dan menjalankan iklan", "Memantau belanja, klik, dan hasil iklan", "Menyesuaikan anggaran dan materi iklan"];
+const brands = [ // gambar, nama, nomor peran, ringkasan, tugas, angka
+  ["ballop.webp", "Ballop", 2, "Saya menangani seluruh operasional toko online, dari iklan hingga stok.", ["Mengelola iklan, voucher, flash sale, dan promo LIVE", "Menjaga halaman produk dan stok tetap akurat", "Memeriksa pesanan dan pendapatan, lalu menyusun laporan"], [["41", "varian lolos campaign akhir tahun Shopee"], ["200", "kreator di daftar kandidat afiliasi"], ["48", "produk yang stoknya cocok dengan gudang"]]],
+  ["blackrouge.webp", "Black Rouge", 0, "Saya menangani periklanan untuk Black Rouge.", adTasks],
+  ["modrina.webp", "Modrína", 0, "Saya menangani periklanan untuk Modrína.", adTasks],
+  ["seoulstudio.webp", "Seoul Studio", 0, "Saya menangani periklanan untuk Seoul Studio.", adTasks],
+  ["eagle.svg", "Eagle", 1, "Saya menangani pelaporan penjualan untuk Eagle.", ["Mengumpulkan data penjualan dari marketplace", "Membandingkan hasil antarperiode", "Merangkum temuan dalam laporan"]],
+  ["biosoop.webp", "Biosoop", 0, "Saya menangani periklanan untuk Biosoop.", adTasks],
+  ["yoajung.webp", "Yoajung", 0, "Saya menangani periklanan untuk Yoajung.", adTasks],
+];
+const duties = [ // langkah harian per peran, urutannya sama dengan roles
+  [["Periksa", "Melihat belanja dan hasil iklan hari sebelumnya."], ["Bandingkan", "Menilai klik, pesanan, dan ROAS tiap iklan."], ["Sesuaikan", "Mengubah anggaran, target, atau materi."], ["Catat", "Menulis perubahan dan hasilnya."]],
+  [["Kumpulkan", "Menarik data penjualan dari dasbor toko."], ["Rapikan", "Memeriksa angka dan menyamakan format."], ["Bandingkan", "Melihat perubahan antarperiode."], ["Laporkan", "Merangkum temuan untuk tim."]],
+  [["Stok", "Menyamakan stok toko dengan gudang."], ["Pesanan", "Memeriksa pesanan dari tiga marketplace."], ["Iklan dan promo", "Mengatur anggaran, voucher, dan flash sale."], ["Pendapatan", "Memeriksa dana cair, potongan, dan laporan."]],
 ];
 const proofs = [ // judul tombol, keterangan, angka
   ["Brand A, Shopee 12.12", "Brand A, 12 Desember 2026", [["Penjualan", "Rp336,1 juta"], ["Pesanan", "1.153"], ["Pengunjung", "54.586"], ["Konversi pesanan", "1,23%"]]],
@@ -44,17 +52,16 @@ const skills = [ // nama, ringkasan, tugas, alat
   ["Materi promosi", "Menyiapkan materi yang mendukung penjualan dan iklan.", ["Menulis brief untuk foto dan video produk", "Menyiapkan banner dan gambar halaman produk", "Mengevaluasi materi iklan berdasarkan hasilnya"], [L.canva, L.capcut]],
   ["Kreator dan proyek", "Menghubungkan kreator, komunitas, dan tim dalam satu jadwal.", ["Menyusun daftar kandidat dan panduan afiliasi", "Mengatur jadwal, brief, dan sampel", "Menyusun laporan bulanan"], [L.tiktok, L.trello, L.sheets]],
 ];
-const shoes = [["hblue","biru","#4a9fe0"],["hpink","merah muda","#ee7fb4"],["hwhite","putih","#f1f3f5"],["hblack","hitam","#2b2c31"]];
 // Simulasi: [nama, warna]. Angkanya buatan, bukan data asli.
 const ads = [["Iklan pencarian","#2f8fe0"],["Iklan video","#e0457b"],["Iklan LIVE","#1f9d72"]];
 const chats = [
-  ["Apa pekerjaan Anda?", "Saya menangani digital marketing dan e-commerce BALLOP Indonesia, mulai dari iklan, promosi, dan stok hingga laporan.", "ballop"],
+  ["Apa pekerjaan Anda?", "Saya menangani digital marketing dan e-commerce BALLOP Indonesia. Saya juga pernah menangani beberapa brand di agensi Bizhive.", "ballop"],
   ["Apa saja keahlian Anda?", "Marketplace, iklan digital, media sosial, materi promosi, serta pengelolaan kreator. Rinciannya dapat Anda lihat di sini.", "keahlian"],
-  ["Brand apa saja yang sudah Anda tangani?", "Beberapa brand di Shopee dan TikTok Shop, dengan nama yang saya samarkan. Salah satunya mencatat penjualan Rp336,1 juta di Shopee pada 12 Desember 2026.", "bukti"],
+  ["Brand apa saja yang sudah Anda tangani?", "Ballop, Black Rouge, Modrína, Seoul Studio, Eagle, Biosoop, dan Yoajung.", "agensi"],
   ["Bagaimana cara menghubungi Anda?", 'Silakan hubungi saya lewat <a href="https://wa.me/6281915902719" target="_blank" rel="noopener">WhatsApp</a>, <a href="https://www.instagram.com/dgalihputra/" target="_blank" rel="noopener">Instagram</a>, atau <a href="mailto:akun.galih.putra@gmail.com">email</a>.'],
 ];
 const notes = [ // aplikasi, judul, isi
-  ["bukti", "Brand yang sudah saya tangani", "Penjualan salah satu brand mencapai Rp336,1 juta pada 12 Desember 2026."],
+  ["agensi", "Pengalaman agensi", "Lihat tujuh brand yang pernah saya tangani dan peran saya."],
   ["iklan", "Simulasi iklan", "Coba bagi anggaran dan kejar hasil terbaik."],
   ["chat", "Kontak", "Hubungi saya lewat WhatsApp, Instagram, atau email."],
 ];
