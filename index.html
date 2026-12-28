@@ -2,82 +2,115 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Galih Putra, digital marketing</title>
-<meta name="description" content="Portofolio Galih Putra: digital marketing dan e-commerce BALLOP Indonesia, kreator konten Galihry.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Komputer kerja Galih Putra</title>
+<meta name="description" content="Portofolio interaktif Galih Putra, digital marketing dan e-commerce. Buka jendelanya, atur iklannya, lempar bolanya.">
 <link rel="icon" href="img/logo/mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400..900&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="hero">
-  <nav aria-label="Utama">
-    <a class="brand" href="#top">Galih Putra</a>
-    <div><a href="#ballop">BALLOP</a><a href="#konten">Konten</a><a href="#sistem">Sistem</a><a href="#kontak">Kontak</a></div>
-  </nav>
-  <div class="court" id="top">
-    <div class="intro">
-      <h1>Galih Putra jualan sepatu, bikin konten, dan merakit alatnya.</h1>
-      <p>Digital marketing dan e-commerce di BALLOP Indonesia. Di luar jam kerja, gw menjalankan Galihry dan beberapa channel lain.</p>
-      <a class="btn" href="#ballop">Lihat kerjaan</a>
-    </div>
-    <div class="box b1"><img src="img/hblue.jpg" alt="Sepatu padel BALLOP warna biru"></div>
-    <div class="box b2"><img src="img/hpink.jpg" alt="Sepatu padel BALLOP warna pink"></div>
-    <div class="box b3"><img src="img/hwhite.jpg" alt="Sepatu padel BALLOP warna putih"></div>
-    <i class="ball" aria-hidden="true"></i>
-  </div>
+<svg class="wall" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#173b6c"/><stop offset=".45" stop-color="#b9607c"/><stop offset=".75" stop-color="#ffb27a"/></linearGradient>
+    <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#1c7f8c"/><stop offset="1" stop-color="#0d4b63"/></linearGradient>
+    <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity=".06"/></linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1600v900H0z"/>
+  <circle cx="1130" cy="500" r="120" fill="#ffe0a3"/>
+  <path fill="#d5768a" opacity=".6" d="M0 330q180-60 330-10t330-20q120-40 250 0 160 40 330-20 190-50 360 10v24q-190-40-350 10-180 50-340 10-130-30-260 10-170 50-330 10T0 360z"/>
+  <path fill="#a9566f" d="M0 610V500h70v-60h60v80h50v-130h70v110h60v-50h80v70h60V400h50v-40h16v40h34v130h90v-60h70v50h60V430h80v90h70v-40h60V380h90v120h60v-60h70v90h60V410h80v90h60v-50h60v160z"/>
+  <path fill="#70395f" d="M0 640v-80h110v-50h70v60h100v-30h90v50h130v-60h80v40h140v30h120v-50h90v40h130v-60h70v50h120v-30h90v50h130v-60h130v100z"/>
+  <path fill="#24304f" d="M0 610q60-40 120-10 50-50 110-6 70-34 130 6 90-40 160 0 90-34 180 4 80-40 170 0 90-40 170-4 80-40 160 4 90-44 170 0 80-36 230 4v70H0z"/>
+  <path fill="url(#floor)" d="M0 660h1600v240H0z"/>
+  <path fill="#176b7c" d="M430 660h740l420 240H10z"/>
+  <g stroke="#f7fbf5" stroke-width="7" fill="none"><path d="M430 663h740M430 663 10 900M1170 663l420 237M800 663v237M310 730h980"/></g>
+  <g stroke="#e9f4f2" stroke-width="5" fill="url(#glass)"><path d="M430 470h740v190H430z"/><path d="M553 470v190M677 470v190M800 470v190M923 470v190M1047 470v190" fill="none"/><path d="M430 470 150 380v440l280-160zM1170 470l280-90v440l-280-160z"/></g>
+</svg>
+
+<header>
+  <h1>Galih Putra <span>Digital marketing dan e-commerce</span></h1>
+  <time id="clock"></time>
 </header>
 
-<main>
-<section class="ballop" id="ballop">
-  <div class="wrap">
-    <div class="top">
-      <h2>Toko online BALLOP, dari iklan sampai laporan</h2>
-      <img class="blogo" src="img/logo/ballop.png" alt="BALLOP Sport">
+<nav class="icons" id="icons" aria-label="Aplikasi"></nav>
+<p class="hint"><span>Geser jendelanya. </span>Lempar bolanya.</p>
+
+<main id="desk">
+<section class="win" id="tentang" data-t="Tentang" data-c="#ff6b4a" style="--w:470px;--x:15%;--y:11%">
+  <h2>Gw jualan sepatu, bikin konten, dan merakit alatnya.</h2>
+  <p>Sehari-hari gw memegang penjualan online BALLOP Indonesia di Shopee, TikTok Shop, dan Tokopedia. Di luar jam kerja, gw menjalankan empat channel konten.</p>
+  <div class="row"><button class="btn" data-open="iklan">Coba atur iklan</button><button class="btn alt" data-open="chat">Ngobrol</button></div>
+  <h3>Channel gw</h3>
+  <div class="chan" id="chan"></div>
+</section>
+
+<section class="win" id="ballop" data-t="BALLOP" data-c="#2f8fe0" style="--w:680px;--x:44%;--y:9%">
+  <div class="shoe">
+    <figure><img id="shoe" src="img/hblue.jpg" alt="Sepatu padel BALLOP warna biru"></figure>
+    <div>
+      <h2>Toko online, dari iklan sampai laporan</h2>
+      <p>Ganti warna sepatunya, lalu pilih bagian kerjaan yang mau dilihat.</p>
+      <div class="row" id="colors" role="group" aria-label="Warna sepatu"></div>
+      <div class="tabs" id="jobs" role="group" aria-label="Bagian kerjaan"></div>
+      <p class="job" id="job" aria-live="polite"></p>
     </div>
-    <p class="lead">BALLOP adalah brand sepatu dan sportswear asal Korea. Gw memegang penjualannya di Shopee, TikTok Shop, dan Tokopedia.</p>
-    <div class="jobs" id="jobs"></div>
-    <div class="nums">
-      <p><b>41</b>varian lolos campaign akhir tahun Shopee, dalam 10 sesi</p>
-      <p><b>200</b>kreator masuk daftar kandidat affiliate</p>
-      <p><b>48</b>produk aktif Shopee dengan stok yang cocok dengan gudang</p>
-    </div>
-    <small>Rekap kerja Desember 2026. Stok dicek 22 Desember 2026.</small>
+  </div>
+  <dl class="nums">
+    <div><dt>varian lolos campaign akhir tahun Shopee</dt><dd data-n="41">41</dd></div>
+    <div><dt>kreator di daftar kandidat affiliate</dt><dd data-n="200">200</dd></div>
+    <div><dt>produk aktif yang stoknya cocok dengan gudang</dt><dd data-n="48">48</dd></div>
+  </dl>
+  <small>Rekap kerja Desember 2026. Stok dicek 22 Desember 2026.</small>
+</section>
+
+<section class="win" id="iklan" data-t="Simulasi iklan" data-c="#f2b705" style="--w:620px;--x:28%;--y:10%">
+  <h2>Bagi budget-nya, kejar hasil terbaik</h2>
+  <p>Makin besar belanja di satu iklan, makin kecil tambahan hasilnya.</p>
+  <label class="sl" for="total"><span>Budget harian</span><output id="totalO"></output><input id="total" type="range" min="1" max="20" step="1" value="10"></label>
+  <div id="ads"></div>
+  <div class="res" aria-live="polite">
+    <div><b id="rev"></b>penjualan</div><div><b id="roas"></b>ROAS</div><div><b id="score"></b>dari hasil terbaik</div>
+  </div>
+  <p id="tip"></p>
+  <button class="btn" id="shuffle">Acak kondisi pasar</button>
+  <small>Simulasi buatan, bukan data BALLOP.</small>
+</section>
+
+<section class="win" id="video" data-t="Video" data-c="#e0457b" style="--w:680px;--x:34%;--y:8%">
+  <div class="vid">
+    <div class="screen" id="screen"></div>
+    <div><h2>Paling banyak ditonton</h2><div class="list" id="list"></div>
+    <small>Views per 8 Desember 2026. Video dimuat dari TikTok saat tombol putar ditekan.</small></div>
   </div>
 </section>
 
-<section class="konten" id="konten">
-  <div class="wrap">
-    <h2>Video Galihry yang paling banyak ditonton</h2>
-    <p class="lead">Tutorial AI dan motion graphic di @galihry.id. Klik judulnya untuk menonton.</p>
-    <ol class="bars" id="bars"></ol>
-    <small>Jumlah views per 8 Desember 2026, dari profil TikTok dan Instagram.</small>
-    <h3>Channel yang gw jalankan</h3>
-    <div class="chan" id="chan"></div>
-  </div>
+<section class="win" id="alat" data-t="Alat buatan gw" data-c="#7a5af0" style="--w:520px;--x:40%;--y:14%">
+  <h2>Kalau alatnya belum ada, gw bikin</h2>
+  <div id="tools"></div>
+  <ul class="logos" id="logos" aria-label="Platform dan alat yang dipakai"></ul>
 </section>
 
-<section class="sistem" id="sistem">
-  <div class="wrap">
-    <h2>Kalau alatnya belum ada, gw bikin</h2>
-    <p class="lead">Semuanya dibangun dengan bantuan AI dan dipakai untuk kerjaan sehari-hari.</p>
-    <div class="tools" id="tools"></div>
-    <h3>Rutinitas harian di BALLOP</h3>
-    <ol class="day" id="day"></ol>
-    <ul class="logos" id="logos" aria-label="Platform dan alat yang dipakai"></ul>
-  </div>
+<section class="win" id="rutin" data-t="Rutinitas" data-c="#1f9d72" style="--w:400px;--x:56%;--y:12%">
+  <h2>Selesaikan satu hari kerja gw</h2>
+  <p id="left" aria-live="polite"></p>
+  <div id="day"></div>
+</section>
+
+<section class="win" id="chat" data-t="Chat" data-c="#24304f" style="--w:400px;--x:58%;--y:14%">
+  <h2 class="sr">Chat dengan Galih</h2>
+  <div class="log" id="log" role="log"></div>
+  <div class="ask" id="ask"></div>
+  <small>Jawaban otomatis. Buat ngobrol langsung, kirim <a href="https://www.instagram.com/galihry.id/" target="_blank" rel="noopener">DM Instagram</a>.</small>
 </section>
 </main>
 
-<footer id="kontak">
-  <div class="wrap">
-    <h2>Butuh orang buat toko atau konten? Kabari gw.</h2>
-    <p><a class="btn" href="https://www.instagram.com/galihry.id/">DM Instagram</a><a href="https://www.tiktok.com/@galihry.id">TikTok</a><a href="https://github.com/GatraIDN">GitHub</a></p>
-    <small>© 2026 Galih Putra. Logo dan merek milik pemiliknya masing-masing.</small>
-  </div>
-</footer>
+<button class="ball" id="ball" aria-label="Bola padel, tekan untuk memantulkan"></button>
+<nav class="dock" id="dock" aria-label="Jendela"></nav>
+<noscript><style>.win{display:block!important;position:static!important;margin:16px auto}body{overflow:auto!important}.ball,.dock,.hint{display:none}</style></noscript>
 <script src="data.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

@@ -22,7 +22,7 @@ const channels = [
   ["gatranesia", "Gatranesia ID", "Trivia sehari-hari dalam animasi 3D."],
 ];
 const tools = [
-  ["Website dan dashboard BALLOP", 'Katalog, event, dan jurnal di <a href="https://ballop.web.id">ballop.web.id</a>, plus dashboard internal untuk penjualan, stok, iklan, dan laporan.'],
+  ["Website dan dashboard BALLOP", 'Katalog, event, dan jurnal di <a href="https://ballop.web.id" target="_blank" rel="noopener">ballop.web.id</a>, plus dashboard internal untuk penjualan, stok, iklan, dan laporan.'],
   ["Tracking Konten", "Dashboard yang membaca data Instagram, TikTok, dan YouTube langsung dari Google Sheets."],
   ["Clipper Kinetik Galih", "Mesin video yang mengubah potongan podcast jadi clip vertikal dengan teks kinetik."],
   ["Kelas Bikin Konten Pakai AI", "Video kelas dari menulis brief, mengisi suara, sampai membaca data konten."],
@@ -32,12 +32,12 @@ const day = [
   ["Iklan", "Catat belanja dan saldo"], ["LIVE", "Baca hasil setiap sesi"], ["Laporan", "Rangkum dan tindak lanjuti"],
 ];
 const logos = [["shopee.png","Shopee"],["tiktok.png","TikTok Shop"],["tokopedia.svg","Tokopedia",1],["meta.svg","Meta Ads"],["googlesheets.svg","Google Sheets"],["claude.png","Claude"],["supabase.svg","Supabase"],["vercel.png","Vercel"],["github.png","GitHub"]];
-
-const put = (id, rows, f) => document.getElementById(id).innerHTML = rows.map(f).join("");
-const max = Math.max(...videos.map(v => v[1]));
-put("jobs", jobs, ([t, d]) => `<div><b>${t}</b><p>${d}</p></div>`);
-put("bars", videos, ([t, v, u]) => `<li><a href="${u}">${t}<span>${v.toLocaleString("id-ID")} rb</span></a><i style="width:${v / max * 100}%"></i></li>`);
-put("chan", channels, ([f, t, d]) => `<div><img src="img/logo/${f}.png" alt="Logo ${t}"><p>${d}</p></div>`);
-put("tools", tools, ([t, d]) => `<div><b>${t}</b><p>${d}</p></div>`);
-put("day", day, ([t, d]) => `<li><b>${t}</b>${d}</li>`);
-put("logos", logos, ([f, t, wordmark]) => `<li><img src="img/logo/${f}" alt="${wordmark ? t : ""}">${wordmark ? "" : t}</li>`);
+const shoes = [["hblue","biru","#4a9fe0"],["hpink","pink","#ee7fb4"],["hwhite","putih","#f1f3f5"],["hblack","hitam","#2b2c31"]];
+// Simulasi: [nama, warna]. Angkanya dibuat acak, bukan data asli.
+const ads = [["Iklan pencarian","#2f8fe0"],["Iklan video","#e0457b"],["Iklan LIVE","#1f9d72"]];
+const chats = [
+  ["Kerjaan lu apa?", "Gw digital marketing dan e-commerce di BALLOP Indonesia. Pegang iklan, promo, stok, pesanan, sampai laporan.", "ballop"],
+  ["Bisa bikin konten?", "Bisa. Video Galihry yang paling ramai ditonton 421,3 ribu kali di TikTok. Gw bukain daftarnya ya.", "video"],
+  ["Bisa bikin website atau dashboard?", "Bisa, gw rakit dengan bantuan AI. Contohnya website dan dashboard BALLOP.", "alat"],
+  ["Gimana cara menghubungi lu?", 'Paling gampang lewat <a href="https://www.instagram.com/galihry.id/" target="_blank" rel="noopener">DM Instagram @galihry.id</a>.'],
+];
