@@ -29,11 +29,10 @@ const drawn = {
     <rect x="17" y="54" width="18" height="30" rx="5" fill="${g("sky")}"/><rect x="41" y="39" width="18" height="45" rx="5" fill="${g("violet")}"/><rect x="65" y="24" width="18" height="60" rx="5" fill="${g("red")}"/>
     <path d="M20 59v17M44 44v28M68 29v40" stroke="#fff" stroke-opacity=".55" stroke-width="2.5" stroke-linecap="round"/>
     <circle cx="31" cy="30" r="17" fill="#4d6b06" opacity=".25"/><circle cx="31" cy="28" r="17" fill="${g("sun")}"/><circle cx="31" cy="28" r="12.5" fill="none" stroke="#c96a00" stroke-opacity=".55" stroke-width="2"/><path d="m24 33 5-6 4 3 6-8M34 21.5h5.5V27" fill="none" stroke="#8a4300" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`],
-  video: ["night", `${shade(50, 88, 26)}
-    <rect x="27" y="10" width="46" height="78" rx="11" fill="${g("steel")}"/><rect x="30" y="13" width="40" height="72" rx="8.5" fill="#120e16"/><rect x="32" y="15" width="36" height="68" rx="7" fill="${g("red")}"/>
-    <path d="M32 60c10-9 20 3 36-9v25a7 7 0 0 1-7 7H39a7 7 0 0 1-7-7z" fill="${g("pink")}"/><rect x="43" y="18" width="14" height="4" rx="2" fill="#120e16"/>
-    <circle cx="50" cy="49" r="14" fill="#5a0d12" opacity=".3"/><circle cx="50" cy="47" r="14" fill="${g("paper")}"/><path d="M46 40.5v13l11-6.5z" fill="#e52f14" stroke="#e52f14" stroke-width="2" stroke-linejoin="round"/>
-    <rect x="37" y="75" width="26" height="3" rx="1.5" fill="#fff" opacity=".5"/><rect x="37" y="75" width="13" height="3" rx="1.5" fill="#fff"/>`],
+  bukti: ["night", `${shade(50, 86, 36)}
+    <rect x="14" y="18" width="66" height="62" rx="8" fill="${g("paper")}"/><path d="M14 32v-6c0-5 3-8 8-8h50c5 0 8 3 8 8v6z" fill="${g("red")}"/><circle cx="23" cy="25" r="2.5" fill="#fff"/><circle cx="31" cy="25" r="2.5" fill="#fff" opacity=".7"/>
+    <path d="M22 70V60l12-8 11 6 13-16 14-3v31z" fill="${g("sky")}" opacity=".55"/><path d="m22 60 12-8 11 6 13-16 14-3" fill="none" stroke="#1538e0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="74" cy="72" r="17" fill="#120e16" opacity=".25"/><circle cx="74" cy="70" r="17" fill="${g("green")}"/><path d="m66 70 6 6 11-12" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`],
   alat: ["sky", `${shade(50, 82, 42)}
     <rect x="18" y="20" width="64" height="48" rx="6" fill="${g("dark")}"/><rect x="22" y="24" width="56" height="39" rx="3" fill="${g("violet")}"/>
     <rect x="27" y="29" width="33" height="28" rx="3.5" fill="${g("paper")}"/><rect x="27" y="29" width="33" height="7" rx="3.5" fill="#1b161d"/><path d="m37 42-5 5 5 5M44 42l5 5-5 5" fill="none" stroke="#6a42e8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>

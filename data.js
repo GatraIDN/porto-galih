@@ -7,25 +7,16 @@ const jobs = [
   ["Brief konten", "Menentukan kebutuhan konten dari hasil campaign sebelumnya."],
   ["Laporan", "Merangkum penjualan, biaya iklan, dan langkah berikutnya."],
 ];
-const tt = "https://www.tiktok.com/@galihry.id/video/";
-const videos = [ // judul, views (ribu), link
-  ["Motion graphic yang seluruhnya dibuat dengan Claude, TikTok", 421.3, tt + "7696009626147376402"],
-  ["Kloning suara gratis tanpa ElevenLabs, TikTok", 387.2, tt + "7697100224610716929"],
-  ["Mengubah teks menjadi suara di Google AI Studio, TikTok", 291.3, tt + "7696094994033167623"],
-  ["Sulih suara gratis tanpa ElevenLabs, Instagram", 275, "https://www.instagram.com/reel/DeikGXGx3AR/"],
-  ["Tutorial motion graphic dengan Remotion, TikTok", 262.7, tt + "7696369920761793798"],
-];
-const channels = [
-  ["galihry", "Galihry", "Tools AI, aplikasi, dan motion graphic."],
-  ["galihlabs", "galihlabs", "Dokumenter sosial, politik, dan ekonomi."],
-  ["gatra", "Gatra.Cinema", "Review serta teori film dan anime."],
-  ["gatranesia", "Gatranesia ID", "Trivia sehari-hari dalam animasi 3D."],
+const proofs = [ // judul tombol, keterangan, angka
+  ["Shopee, 12.12", "Toko A, 12 Desember 2026", [["Penjualan", "Rp336,1 juta"], ["Pesanan", "1.153"], ["Pengunjung", "54.586"], ["Konversi pesanan", "1,23%"]]],
+  ["Shopee, 25 Desember", "Toko A, 25 Desember 2026", [["Penjualan", "Rp131,7 juta"], ["Pesanan", "465"], ["Pengunjung", "42.857"], ["Konversi pesanan", "0,70%"]]],
+  ["TikTok Shop 1", "Dasbor campaign TikTok Shop", [["GMV", "Rp64,5 juta"], ["Pesanan SKU", "259"], ["Klik produk", "25.270"], ["CTOR", "1,02%"]]],
+  ["TikTok Shop 2", "Dasbor campaign TikTok Shop", [["GMV", "Rp25,8 juta"], ["Pesanan SKU", "84"], ["Klik produk", "12.787"], ["CTOR", "0,66%"]]],
+  ["Shopee, toko B", "Toko B, 12 Desember 2026", [["Penjualan", "Rp14,7 juta"], ["Pesanan", "355"], ["Pengunjung", "4.267"], ["Konversi pesanan", "4,07%"]]],
 ];
 const tools = [
   ["Website dan dashboard BALLOP", 'Katalog, event, dan jurnal di <a href="https://ballop.web.id" target="_blank" rel="noopener">ballop.web.id</a>, plus dashboard internal untuk penjualan, stok, iklan, dan laporan.'],
   ["Tracking Konten", "Dashboard yang membaca data Instagram, TikTok, dan YouTube langsung dari Google Sheets."],
-  ["Clipper Kinetik Galih", "Mesin video yang mengubah potongan podcast menjadi klip vertikal dengan teks kinetik."],
-  ["Kelas Membuat Konten dengan AI", "Video kelas, mulai dari menulis brief, mengisi suara, hingga membaca data konten."],
 ];
 const day = [
   ["Stok", "Menyamakan stok toko dengan gudang"], ["Pesanan", "Menarik pesanan dari tiga marketplace"], ["Pendapatan", "Memeriksa dana cair dan potongan"],
@@ -49,8 +40,8 @@ const logos = [L.sheets, L.claude, L.supabase, L.vercel, L.github];
 const skills = [ // nama, ringkasan, tugas, alat
   ["Marketplace", "Menjaga toko tetap rapi, stok akurat, dan produk mudah ditemukan.", ["Mengoptimalkan judul, foto, dan halaman produk", "Mengatur voucher, flash sale, dan campaign", "Menyelaraskan stok, pesanan, dan pendapatan"], [L.shopee, L.tiktok, L.tokopedia]],
   ["Iklan digital", "Mengarahkan anggaran ke iklan yang memberi hasil paling baik.", ["Mengelola Shopee Ads, TikTok GMV Max, dan Meta Ads", "Memantau belanja, klik, pesanan, dan ROAS setiap hari", "Menambah atau mengurangi anggaran berdasarkan hasil"], [L.shopee, L.tiktok, L.meta]],
-  ["Media sosial", "Merencanakan konten yang sesuai dengan karakter tiap kanal.", ["Menentukan tema, jadwal, dan gaya bahasa konten", "Mengikuti tren dan membaca data penonton", "Mengelola empat kanal konten sendiri"], [L.tiktok, L.meta, L.trends]],
-  ["Video dan desain", "Membuat video pendek, dokumenter, dan materi promosi.", ["Menulis naskah dan brief visual", "Menyunting video serta membuat motion graphic", "Menyiapkan thumbnail dan materi toko"], [L.capcut, L.canva, L.claude]],
+  ["Media sosial", "Merencanakan konten yang sesuai dengan karakter tiap kanal.", ["Menentukan tema, jadwal, dan gaya bahasa konten", "Mengikuti tren dan membaca data penonton", "Menyelaraskan konten dengan jadwal promosi"], [L.tiktok, L.meta, L.trends]],
+  ["Materi promosi", "Menyiapkan materi yang mendukung penjualan dan iklan.", ["Menulis brief untuk foto dan video produk", "Menyiapkan banner dan gambar halaman produk", "Mengevaluasi materi iklan berdasarkan hasilnya"], [L.canva, L.capcut]],
   ["Kreator dan proyek", "Menghubungkan kreator, komunitas, dan tim dalam satu jadwal.", ["Menyusun daftar kandidat dan panduan afiliasi", "Mengatur jadwal, brief, dan sampel", "Menyusun laporan bulanan"], [L.tiktok, L.trello, L.sheets]],
 ];
 const shoes = [["hblue","biru","#4a9fe0"],["hpink","merah muda","#ee7fb4"],["hwhite","putih","#f1f3f5"],["hblack","hitam","#2b2c31"]];
@@ -58,7 +49,7 @@ const shoes = [["hblue","biru","#4a9fe0"],["hpink","merah muda","#ee7fb4"],["hwh
 const ads = [["Iklan pencarian","#2f8fe0"],["Iklan video","#e0457b"],["Iklan LIVE","#1f9d72"]];
 const chats = [
   ["Apa pekerjaan Anda?", "Saya menangani digital marketing dan e-commerce BALLOP Indonesia, mulai dari iklan, promosi, dan stok hingga laporan.", "ballop"],
-  ["Apa saja keahlian Anda?", "Marketplace, iklan digital, media sosial, video, serta pengelolaan kreator. Rinciannya dapat Anda lihat di sini.", "keahlian"],
-  ["Boleh lihat contoh konten?", "Tentu. Video Galihry yang paling ramai telah ditonton 421,3 ribu kali di TikTok.", "video"],
+  ["Apa saja keahlian Anda?", "Marketplace, iklan digital, media sosial, materi promosi, serta pengelolaan kreator. Rinciannya dapat Anda lihat di sini.", "keahlian"],
+  ["Boleh lihat hasil kerja Anda?", "Tentu. Salah satu toko mencatat penjualan Rp336,1 juta di Shopee pada 12 Desember 2026.", "bukti"],
   ["Bagaimana cara menghubungi Anda?", 'Silakan kirim <a href="https://www.instagram.com/galihry.id/" target="_blank" rel="noopener">DM Instagram ke @galihry.id</a>.'],
 ];

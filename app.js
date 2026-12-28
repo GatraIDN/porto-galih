@@ -25,7 +25,6 @@ function open_(id, focus = true) {
 }
 function close_(w) {
   w.classList.remove("on");
-  if (w.id === "video") pick(cur);
   mark();
   (top_() || document.querySelector(`[data-dock=${w.id}]`)).focus({ preventScroll: true });
 }
@@ -69,7 +68,6 @@ addEventListener("pointermove", e => {
 /* Isi */
 const tick = () => $("clock").textContent = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
 tick(); setInterval(tick, 10000);
-put("chan", channels, ([f, t, d]) => `<div><img src="img/logo/${f}.png" alt="Logo ${t}"><p>${d}</p></div>`);
 put("tools", tools, ([t, d], i) => `<details name="alat"${i ? "" : " open"}><summary>${t}</summary><p>${d}</p></details>`);
 const logo = ([f, t, wordmark]) => `<li><img src="img/logo/${f}" alt="${wordmark ? t : ""}">${wordmark ? "" : t}</li>`;
 put("logos", logos, logo); put("market", market, logo);
@@ -137,18 +135,15 @@ $("iklan").addEventListener("input", sim);
 $("shuffle").onclick = () => { demand = demand.map(() => [12 + Math.random() * 28, 2 + Math.random() * 5]); sim(); };
 sim();
 
-/* Video */
-let cur = 0;
-const title = v => v[0].replace(/, (TikTok|Instagram)$/, "");
-put("list", videos, v => `<button><span>${title(v)}</span><b>${v[1].toLocaleString("id-ID")} rb</b></button>`);
-function pick(i) {
-  cur = i; press("list", i);
-  const v = videos[i], tri = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2v20l18-10z"/></svg>', isTT = v[2].includes("tiktok");
-  $("screen").innerHTML = (isTT ? `<button class="play" id="play" aria-label="Putar video">${tri}</button>` : `<a class="play" href="${v[2]}" target="_blank" rel="noopener" aria-label="Buka di Instagram">${tri}</a>`)
-    + `<strong>${v[1].toLocaleString("id-ID")} rb</strong><p>${title(v)}. ${isTT ? "Putar di sini." : "Buka di Instagram."}</p>`;
-  if (isTT) $("play").onclick = () => $("screen").innerHTML = `<iframe src="https://www.tiktok.com/player/v1/${v[2].split("/").pop()}?autoplay=1&rel=0" title="${title(v)}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>`;
-}
-group("list", pick); pick(0);
+/* Hasil kerja */
+put("proofs", proofs, ([t]) => `<button>${t}</button>`);
+const proof = i => {
+  press("proofs", i);
+  $("shot").href = $("shotImg").src = `img/bukti-${i + 1}.webp`;
+  $("shotImg").alt = `Dasbor penjualan. ${proofs[i][1]}`;
+  put("facts", proofs[i][2], ([t, v]) => `<div><dt>${t}</dt><dd>${v}</dd></div>`);
+};
+group("proofs", proof); proof(0);
 
 /* Rutinitas */
 put("day", day, ([t, d]) => `<label><input type="checkbox"><span><b>${t}</b>${d}</span></label>`);
