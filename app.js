@@ -2,20 +2,10 @@ const $ = id => document.getElementById(id);
 const put = (id, rows, f) => $(id).innerHTML = rows.map(f).join("");
 const small = matchMedia("(max-width:760px)"), calm = matchMedia("(prefers-reduced-motion:reduce)");
 const wins = [...document.querySelectorAll(".win")];
-const art = { // a = bentuk utama, b = aksen
-  tentang: '<circle class="b" cx="12" cy="7.5" r="5.5"/><path class="a" d="M1.5 23a10.5 9 0 0 1 21 0z"/>',
-  keahlian: '<path class="a" d="M1 1h10v10H1z"/><circle class="b" cx="18" cy="6" r="5"/><path class="b" d="M6 13l5.5 10H.5z"/><path class="a" d="M13 13h10a10 10 0 0 1-10 10z"/>',
-  ballop: '<path class="a" d="M1 7c4 2 7 1 8-3l4 1c1 5 4 7 8 8 2 .5 2 2 2 4H1z"/><path class="b" d="M1 18h22v2a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z"/>',
-  iklan: '<path class="a" d="M1 14h6v9H1zM17 1h6v22h-6z"/><path class="b" d="M9 8h6v15H9z"/>',
-  video: '<rect class="a" x="1" y="3" width="22" height="18" rx="5"/><path class="b" d="m9 7.5 8 4.5-8 4.5z"/>',
-  alat: '<path class="a" d="M1 1h13v13H1z"/><circle class="b" cx="15.5" cy="15.5" r="7.5"/>',
-  rutin: '<circle class="a" cx="12" cy="12" r="11"/><path class="l" d="m6.5 12.5 4 4 7-8.5"/>',
-  chat: '<path class="a" d="M1 2h17v12H8l-4 4v-4H1z"/><path class="b" d="M10 9h13v11h-3v3l-4-3h-6z"/>',
-};
 
 /* Jendela */
 let z = 10;
-const tile = w => `<span class="tile" style="--c:${w.dataset.c}" data-k="${w.id}"><svg viewBox="0 0 24 24" aria-hidden="true">${art[w.id]}</svg></span>`;
+const tile = w => `<svg class="tile" aria-hidden="true"><use href="#app-${w.id}"/></svg>`;
 $("icons").innerHTML = wins.map(w => `<button data-open="${w.id}">${tile(w)}${w.dataset.t}</button>`).join("");
 $("dock").innerHTML = wins.map(w => `<button data-dock="${w.id}" aria-label="${w.dataset.t}" title="${w.dataset.t}">${tile(w)}</button>`).join("");
 const top_ = () => wins.filter(w => w.classList.contains("on")).sort((a, b) => b.style.zIndex - a.style.zIndex)[0];
