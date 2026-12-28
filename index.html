@@ -9,15 +9,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
-<div class="wall" aria-hidden="true"><i class="sh" data-z="50"></i><i class="sh" data-z="-70"></i><i class="sh" data-z="35"></i></div>
+<canvas class="wall" id="wall" aria-hidden="true"></canvas>
 
 <header>
-  <h1>Galih Putra <span>Digital marketing dan e-commerce</span></h1>
-  <time id="clock"></time>
+  <h1 class="sr">Galih Putra, digital marketing dan e-commerce</h1>
+  <div class="when"><time id="clock"></time><span id="date"></span></div>
+  <button class="pill" id="bell" aria-expanded="false" aria-controls="notifs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7v4l-2 4h18l-2-4V9a7 7 0 0 0-7-7zM9 19a3 3 0 0 0 6 0z"/></svg><span id="bellText">3<span> notifikasi</span></span></button>
+  <div class="stat">
+    <svg viewBox="0 0 22 16" aria-hidden="true"><rect y="10" width="4" height="6" rx="1.3"/><rect x="6" y="7" width="4" height="9" rx="1.3"/><rect x="12" y="3.5" width="4" height="12.5" rx="1.3"/><rect x="18" width="4" height="16" rx="1.3"/></svg>
+    <svg id="wifi" viewBox="0 0 24 18" role="img" aria-label="Terhubung ke internet"><path d="M2 6.5a15 15 0 0 1 20 0M5.8 10.5a9.5 9.5 0 0 1 12.4 0" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><circle cx="12" cy="15" r="2.4"/></svg>
+    <span class="bat" id="bat" role="img" aria-label="Baterai"><i id="batI"></i></span><span id="batT"></span>
+  </div>
 </header>
+<div class="notifs" id="notifs" hidden></div>
 
 <nav class="icons" id="icons" aria-label="Aplikasi"></nav>
 <div class="home">
@@ -28,7 +35,7 @@
     <div class="row"><button class="btn" data-open="ballop">Lihat pengalaman</button><button class="btn alt" data-open="chat">Hubungi saya</button></div></div>
   </div>
   <button class="card" data-open="keahlian"><strong>Platform penjualan</strong><span class="logos" id="market2"></span><span class="go">Lihat keahlian</span></button>
-  <button class="card" data-open="bukti"><strong>Hasil kerja</strong><span class="num">Rp336,1 juta</span><span>penjualan Shopee satu toko pada 12 Desember 2026</span></button>
+  <button class="card" data-open="bukti"><strong>Brand yang sudah saya tangani</strong><span class="num">Rp336,1 juta</span><span>penjualan Shopee salah satu brand pada 12 Desember 2026</span></button>
   <button class="card" data-open="ballop"><strong>Campaign akhir tahun</strong><span class="num">41 varian</span><span>BALLOP lolos campaign Shopee, Desember 2026</span></button>
   <button class="card" data-open="iklan"><strong>Simulasi iklan</strong><span class="mini" aria-hidden="true"><i></i><i></i><i></i></span><span>Coba bagi anggaran seperti pekerjaan saya</span></button>
 </div>
@@ -72,12 +79,12 @@
   <small>Rekap kerja Desember 2026. Stok dicek 22 Desember 2026.</small>
 </section>
 
-<section class="win" id="bukti" data-t="Hasil kerja" data-c="#15111a" style="--w:860px;--x:24%;--y:8%">
-  <h2>Bukti hasil kerja</h2>
-  <div class="tabs" id="proofs" role="group" aria-label="Pilih hasil"></div>
+<section class="win" id="bukti" data-t="Brand" data-c="#15111a" style="--w:860px;--x:24%;--y:8%">
+  <h2>Beberapa brand yang sudah saya tangani</h2>
+  <div class="tabs" id="proofs" role="group" aria-label="Pilih brand"></div>
   <a class="shot" id="shot" target="_blank" rel="noopener"><img id="shotImg" alt=""></a>
   <dl class="facts" id="facts" aria-live="polite"></dl>
-  <small>Tangkapan layar dasbor penjual. Nama toko dan produk disamarkan. Klik gambar untuk memperbesar.</small>
+  <small>Tangkapan layar dasbor penjual. Nama brand dan produk disamarkan. Klik gambar untuk memperbesar.</small>
 </section>
 
 <section class="win" id="alat" data-t="Proyek" data-c="#7cc7ff" style="--w:520px;--x:40%;--y:14%">
@@ -117,8 +124,9 @@
 
 <nav class="dock" id="dock" aria-label="Jendela"></nav>
 <noscript><style>.win{display:block!important;position:static!important;margin:16px auto}body{overflow:auto!important}.dock{display:none}</style></noscript>
-<script src="data.js?v=8"></script>
-<script src="icons.js?v=8"></script>
-<script src="app.js?v=8"></script>
+<script src="data.js?v=12"></script>
+<script src="icons.js?v=12"></script>
+<script src="wall.js?v=12"></script>
+<script src="app.js?v=12"></script>
 </body>
 </html>

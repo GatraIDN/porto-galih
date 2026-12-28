@@ -17,6 +17,7 @@ function clamp(w) {
   w.style.top = Math.max(8, Math.min(w.offsetTop, maxY)) + "px";
 }
 function open_(id, focus = true) {
+  if (!$("notifs").hidden) panel();
   const w = $(id), fresh = !w.classList.contains("on");
   w.classList.add("on"); w.style.zIndex = ++z;
   if (fresh) { clamp(w); if (id === "ballop") count(); }
@@ -54,20 +55,46 @@ document.addEventListener("click", e => {
   if (o) open_(o.dataset.open);
   if (d) { const w = $(d.dataset.dock); top_() === w ? close_(w) : open_(w.id); }
 });
-addEventListener("keydown", e => { if (e.key === "Escape" && top_()) close_(top_()); });
+addEventListener("keydown", e => { if (e.key !== "Escape") return; if (!$("notifs").hidden) { panel(); $("bell").focus(); } else if (top_()) close_(top_()); });
 addEventListener("resize", () => { wins.filter(w => w.classList.contains("on")).forEach(clamp); });
 
-/* Bentuk di latar mengikuti kursor */
-const shapes = [...document.querySelectorAll(".sh")];
-addEventListener("pointermove", e => {
-  if (calm.matches || e.pointerType !== "mouse") return;
-  const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
-  shapes.forEach(s => s.style.transform = `translate(${x * s.dataset.z}px,${y * s.dataset.z}px)`);
-});
-
 /* Isi */
-const tick = () => $("clock").textContent = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
-tick(); setInterval(tick, 10000);
+const tick = () => {
+  const now = new Date();
+  $("clock").textContent = now.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+  $("date").textContent = now.toLocaleDateString("id-ID", { weekday: "short", day: "numeric", month: "short" });
+};
+tick(); setInterval(tick, 5000);
+const net = () => { $("wifi").style.opacity = navigator.onLine ? 1 : .35; $("wifi").setAttribute("aria-label", navigator.onLine ? "Terhubung ke internet" : "Tidak ada internet"); };
+net(); addEventListener("online", net); addEventListener("offline", net);
+navigator.getBattery?.().then(b => { // persentase asli perangkat, bila peramban mengizinkan
+  const show = () => {
+    const p = Math.round(b.level * 100);
+    $("batI").style.width = p + "%"; $("batT").textContent = p + "%";
+    $("bat").classList.toggle("chg", b.charging); $("bat").classList.toggle("low", p <= 20 && !b.charging);
+    $("bat").setAttribute("aria-label", `Baterai ${p}%${b.charging ? ", sedang diisi" : ""}`);
+  };
+  show(); b.onlevelchange = b.onchargingchange = show;
+}).catch(() => {});
+
+/* Notifikasi */
+let unread = notes.map((_, i) => i), timer;
+const note = i => `<button class="note" data-note="${i}"><svg aria-hidden="true"><use href="#app-${notes[i][0]}"/></svg><span><b>${notes[i][1]}</b>${notes[i][2]}</span></button>`;
+function panel(ids, open) {
+  clearTimeout(timer);
+  $("notifs").hidden = !ids;
+  $("notifs").innerHTML = !ids ? "" : ids.length ? ids.map(note).join("") : '<p class="note">Tidak ada notifikasi baru.</p>';
+  $("bell").setAttribute("aria-expanded", !!open);
+  $("bellText").innerHTML = unread.length ? `${unread.length}<span> notifikasi</span>` : "<span>Notifikasi</span>";
+  $("bell").setAttribute("aria-label", unread.length ? `${unread.length} notifikasi` : "Notifikasi");
+}
+$("bell").onclick = () => $("bell").getAttribute("aria-expanded") === "true" ? panel() : panel(unread, true);
+$("notifs").onclick = e => {
+  const b = e.target.closest("[data-note]"); if (!b) return;
+  unread = unread.filter(i => i !== +b.dataset.note); panel(); open_(notes[b.dataset.note][0]);
+};
+document.addEventListener("pointerdown", e => { if (!$("notifs").hidden && !e.target.closest("#notifs,#bell")) panel(); });
+setTimeout(() => { if ($("notifs").hidden && !top_()) { panel([0]); timer = setTimeout(panel, 6000); } }, 1800);
 put("tools", tools, ([t, d], i) => `<details name="alat"${i ? "" : " open"}><summary>${t}</summary><p>${d}</p></details>`);
 const logo = ([f, t, wordmark]) => `<li><img src="img/logo/${f}" alt="${wordmark ? t : ""}">${wordmark ? "" : t}</li>`;
 put("logos", logos, logo); put("market", market, logo);
@@ -135,7 +162,7 @@ $("iklan").addEventListener("input", sim);
 $("shuffle").onclick = () => { demand = demand.map(() => [12 + Math.random() * 28, 2 + Math.random() * 5]); sim(); };
 sim();
 
-/* Hasil kerja */
+/* Brand */
 put("proofs", proofs, ([t]) => `<button>${t}</button>`);
 const proof = i => {
   press("proofs", i);
