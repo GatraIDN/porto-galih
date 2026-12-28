@@ -32,7 +32,7 @@ function close_(w) {
 for (const w of wins) {
   const body = document.createElement("div"), bar = document.createElement("div");
   body.className = "body"; body.append(...w.childNodes);
-  bar.className = "bar" + (["ballop", "video"].includes(w.id) ? "" : " dark");
+  bar.className = "bar";
   bar.innerHTML = `<span>${w.dataset.t}</span><button aria-label="Tutup ${w.dataset.t}">×</button>`;
   w.style.setProperty("--c", w.dataset.c);
   w.tabIndex = -1; w.setAttribute("role", "dialog"); w.setAttribute("aria-label", w.dataset.t);
@@ -56,14 +56,14 @@ document.addEventListener("click", e => {
   if (d) { const w = $(d.dataset.dock); top_() === w ? close_(w) : open_(w.id); }
 });
 addEventListener("keydown", e => { if (e.key === "Escape" && top_()) close_(top_()); });
-addEventListener("resize", () => { wins.filter(w => w.classList.contains("on")).forEach(clamp); wake(); });
+addEventListener("resize", () => { wins.filter(w => w.classList.contains("on")).forEach(clamp); });
 
 /* Bentuk di latar mengikuti kursor */
 const shapes = [...document.querySelectorAll(".sh")];
 addEventListener("pointermove", e => {
   if (calm.matches || e.pointerType !== "mouse") return;
   const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
-  shapes.forEach(s => s.style.transform = `translate(${x * s.dataset.z}px,${y * s.dataset.z}px) rotate(${x * s.dataset.z / 3}deg)`);
+  shapes.forEach(s => s.style.transform = `translate(${x * s.dataset.z}px,${y * s.dataset.z}px)`);
 });
 
 /* Isi */
@@ -73,6 +73,7 @@ put("chan", channels, ([f, t, d]) => `<div><img src="img/logo/${f}.png" alt="Log
 put("tools", tools, ([t, d], i) => `<details name="alat"${i ? "" : " open"}><summary>${t}</summary><p>${d}</p></details>`);
 const logo = ([f, t, wordmark]) => `<li><img src="img/logo/${f}" alt="${wordmark ? t : ""}">${wordmark ? "" : t}</li>`;
 put("logos", logos, logo); put("market", market, logo);
+put("market2", market, ([f, t]) => `<img src="img/logo/${f}" alt="${t}">`);
 put("flow", flow, ([t, d], i) => `<details name="alur"${i ? "" : " open"}><summary>${t}</summary><p>${d}</p></details>`);
 const press = (box, i) => [...$(box).children].forEach((b, n) => b.setAttribute("aria-pressed", n === i));
 const group = (box, f) => $(box).addEventListener("click", e => { const b = e.target.closest("button"); if (b) f([...$(box).children].indexOf(b)); });
@@ -153,10 +154,10 @@ group("list", pick); pick(0);
 put("day", day, ([t, d]) => `<label><input type="checkbox"><span><b>${t}</b>${d}</span></label>`);
 function dayLeft() {
   const n = $("day").querySelectorAll("input:not(:checked)").length;
-  $("left").textContent = n ? `Tersisa ${n} tugas hari ini.` : "Semua selesai. Saatnya bermain padel.";
+  $("left").textContent = n ? `Tersisa ${n} tugas hari ini.` : "Semua pekerjaan hari ini selesai.";
   return n;
 }
-$("day").onchange = () => { if (!dayLeft()) kick(18, -24); };
+$("day").onchange = dayLeft;
 dayLeft();
 
 /* Chat */
@@ -168,43 +169,3 @@ group("ask", i => {
   say(q, true);
   setTimeout(() => { say(a + (app ? ` <button class="btn alt" data-open="${app}" style="background:#fff;margin-top:8px">Buka ${$(app).dataset.t}</button>` : "")); }, calm.matches ? 0 : 450);
 });
-
-/* Bola: bisa dilempar, memantul di tepi layar dan di atas jendela */
-const ball = $("ball"), R = 60;
-let bx = innerWidth * (small.matches ? .7 : .9) - R, by = innerHeight * .5, vx = 0, vy = 0, spin = 0, run = 0, held = false;
-const draw = () => ball.style.transform = `translate(${bx}px,${by}px) rotate(${spin}deg)`;
-function step() {
-  if (held) { run = 0; return; }
-  const oldY = by, floor = innerHeight - 76 - R;
-  vy += .7; vx *= .995; bx += vx; by += vy; spin += vx * 2;
-  if (bx < 0 || bx > innerWidth - R) { bx = Math.max(0, Math.min(bx, innerWidth - R)); vx *= -.8; }
-  if (by < 0) { by = 0; vy *= -.7; }
-  let land = floor;
-  if (!small.matches && vy > 0) for (const w of wins) {
-    if (!w.classList.contains("on")) continue;
-    const l = w.offsetLeft, t = w.offsetTop - R;
-    if (bx + R / 2 > l && bx + R / 2 < l + w.offsetWidth && oldY <= t + 1 && by >= t) land = Math.min(land, t);
-  }
-  if (by >= land) { by = land; vy = Math.abs(vy) < 2 ? 0 : -vy * .76; vx *= .97; }
-  draw();
-  if (Math.abs(vx) < .1 && vy === 0 && by >= land - 1) { run = 0; return; }
-  run = requestAnimationFrame(step);
-}
-function wake() {
-  if (calm.matches) { bx = Math.min(bx, innerWidth - R); by = innerHeight - 76 - R; draw(); return; }
-  if (!run) run = requestAnimationFrame(step);
-}
-function kick(x, y) { vx = x; vy = y; wake(); }
-let trail = [];
-ball.onpointerdown = e => { held = true; trail = [[e.clientX, e.clientY, e.timeStamp]]; ball.setPointerCapture(e.pointerId); };
-ball.onpointermove = e => { if (!held) return; bx = e.clientX - R / 2; by = e.clientY - R / 2; draw(); trail = [...trail, [e.clientX, e.clientY, e.timeStamp]].slice(-5); };
-ball.onpointerup = ball.onpointercancel = e => {
-  if (!held) return;
-  held = false;
-  const a = trail[0], dt = Math.max(16, e.timeStamp - a[2]) / 16, cap = v => Math.max(-38, Math.min(38, v));
-  const mx = (e.clientX - a[0]) / dt, my = (e.clientY - a[1]) / dt;
-  Math.hypot(mx, my) < 1 ? kick((Math.random() - .5) * 20, -20) : kick(cap(mx), cap(my));
-};
-ball.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); kick((Math.random() - .5) * 20, -20); } };
-
-draw(); kick(3, 0);
