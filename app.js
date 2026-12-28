@@ -2,19 +2,20 @@ const $ = id => document.getElementById(id);
 const put = (id, rows, f) => $(id).innerHTML = rows.map(f).join("");
 const small = matchMedia("(max-width:760px)"), calm = matchMedia("(prefers-reduced-motion:reduce)");
 const wins = [...document.querySelectorAll(".win")];
-const art = {
-  tentang: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>',
-  ballop: '<path d="M3 8v8c0 2 1 3 3 3h13c2 0 2-4 0-5-4-1-6-3-8-7-2 3-5 3-8 1zM12 11l2-1M14 13l2-1"/>',
-  iklan: '<path d="M4 20V11M10 20V5M16 20v-6M21 20H3"/>',
-  video: '<rect x="5" y="2.5" width="14" height="19" rx="3"/><path d="m10.5 9 4.5 3-4.5 3z"/>',
-  alat: '<path d="M14 6a4.5 4.5 0 0 1 6-2l-3 3 1 2 2 1 2-3a4.5 4.5 0 0 1-6 6l-7 7a2.5 2.5 0 0 1-4-4l7-7a4.5 4.5 0 0 1 2-3z"/>',
-  rutin: '<path d="m4 6 1.5 1.5L8 5M4 13l1.5 1.5L8 12M4 20l1.5 1.5L8 19M12 6.5h8M12 13.5h8M12 20.5h8"/>',
-  chat: '<path d="M4 4h16v12H11l-5 4v-4H4zM8 9h8M8 12h5"/>',
+const art = { // a = bentuk utama, b = aksen
+  tentang: '<circle class="b" cx="12" cy="7.5" r="5.5"/><path class="a" d="M1.5 23a10.5 9 0 0 1 21 0z"/>',
+  keahlian: '<path class="a" d="M1 1h10v10H1z"/><circle class="b" cx="18" cy="6" r="5"/><path class="b" d="M6 13l5.5 10H.5z"/><path class="a" d="M13 13h10a10 10 0 0 1-10 10z"/>',
+  ballop: '<path class="a" d="M1 7c4 2 7 1 8-3l4 1c1 5 4 7 8 8 2 .5 2 2 2 4H1z"/><path class="b" d="M1 18h22v2a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z"/>',
+  iklan: '<path class="a" d="M1 14h6v9H1zM17 1h6v22h-6z"/><path class="b" d="M9 8h6v15H9z"/>',
+  video: '<rect class="a" x="1" y="3" width="22" height="18" rx="5"/><path class="b" d="m9 7.5 8 4.5-8 4.5z"/>',
+  alat: '<path class="a" d="M1 1h13v13H1z"/><circle class="b" cx="15.5" cy="15.5" r="7.5"/>',
+  rutin: '<circle class="a" cx="12" cy="12" r="11"/><path class="l" d="m6.5 12.5 4 4 7-8.5"/>',
+  chat: '<path class="a" d="M1 2h17v12H8l-4 4v-4H1z"/><path class="b" d="M10 9h13v11h-3v3l-4-3h-6z"/>',
 };
 
 /* Jendela */
 let z = 10;
-const tile = w => `<span class="tile" style="--c:${w.dataset.c}"><svg viewBox="0 0 24 24" aria-hidden="true">${art[w.id]}</svg></span>`;
+const tile = w => `<span class="tile" style="--c:${w.dataset.c}" data-k="${w.id}"><svg viewBox="0 0 24 24" aria-hidden="true">${art[w.id]}</svg></span>`;
 $("icons").innerHTML = wins.map(w => `<button data-open="${w.id}">${tile(w)}${w.dataset.t}</button>`).join("");
 $("dock").innerHTML = wins.map(w => `<button data-dock="${w.id}" aria-label="${w.dataset.t}" title="${w.dataset.t}">${tile(w)}</button>`).join("");
 const top_ = () => wins.filter(w => w.classList.contains("on")).sort((a, b) => b.style.zIndex - a.style.zIndex)[0];
@@ -41,7 +42,7 @@ function close_(w) {
 for (const w of wins) {
   const body = document.createElement("div"), bar = document.createElement("div");
   body.className = "body"; body.append(...w.childNodes);
-  bar.className = "bar" + (["iklan", "tentang"].includes(w.id) ? " dark" : "");
+  bar.className = "bar" + (["ballop", "video"].includes(w.id) ? "" : " dark");
   bar.innerHTML = `<span>${w.dataset.t}</span><button aria-label="Tutup ${w.dataset.t}">×</button>`;
   w.style.setProperty("--c", w.dataset.c);
   w.tabIndex = -1; w.setAttribute("role", "dialog"); w.setAttribute("aria-label", w.dataset.t);
@@ -67,14 +68,34 @@ document.addEventListener("click", e => {
 addEventListener("keydown", e => { if (e.key === "Escape" && top_()) close_(top_()); });
 addEventListener("resize", () => { wins.filter(w => w.classList.contains("on")).forEach(clamp); wake(); });
 
+/* Bentuk di latar mengikuti kursor */
+const shapes = [...document.querySelectorAll(".sh")];
+addEventListener("pointermove", e => {
+  if (calm.matches || e.pointerType !== "mouse") return;
+  const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+  shapes.forEach(s => s.style.transform = `translate(${x * s.dataset.z}px,${y * s.dataset.z}px) rotate(${x * s.dataset.z / 3}deg)`);
+});
+
 /* Isi */
 const tick = () => $("clock").textContent = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
 tick(); setInterval(tick, 10000);
 put("chan", channels, ([f, t, d]) => `<div><img src="img/logo/${f}.png" alt="Logo ${t}"><p>${d}</p></div>`);
 put("tools", tools, ([t, d], i) => `<details name="alat"${i ? "" : " open"}><summary>${t}</summary><p>${d}</p></details>`);
-put("logos", logos, ([f, t, wordmark]) => `<li><img src="img/logo/${f}" alt="${wordmark ? t : ""}">${wordmark ? "" : t}</li>`);
+const logo = ([f, t, wordmark]) => `<li><img src="img/logo/${f}" alt="${wordmark ? t : ""}">${wordmark ? "" : t}</li>`;
+put("logos", logos, logo); put("market", market, logo);
+put("flow", flow, ([t, d], i) => `<details name="alur"${i ? "" : " open"}><summary>${t}</summary><p>${d}</p></details>`);
 const press = (box, i) => [...$(box).children].forEach((b, n) => b.setAttribute("aria-pressed", n === i));
 const group = (box, f) => $(box).addEventListener("click", e => { const b = e.target.closest("button"); if (b) f([...$(box).children].indexOf(b)); });
+
+/* Foto dan keahlian */
+$("foto").onclick = () => $("foto").classList.toggle("alt");
+put("skills", skills, ([t]) => `<button>${t}</button>`);
+const skill = i => {
+  press("skills", i);
+  const [, lead, tasks, used] = skills[i];
+  $("skill").innerHTML = `<p class="big">${lead}</p><ul class="tasks">${tasks.map(t => `<li>${t}</li>`).join("")}</ul><ul class="logos">${used.map(logo).join("")}</ul>`;
+};
+group("skills", skill); skill(0);
 
 /* BALLOP */
 put("colors", shoes, ([, n, k]) => `<button style="--k:${k}" aria-label="Warna ${n}"></button>`);
@@ -100,9 +121,9 @@ function count() {
 }
 
 /* Simulasi iklan: hasil tiap iklan melandai saat belanjanya naik */
-let market = [[24, 3], [34, 6], [18, 3.5]];
+let demand = [[24, 3], [34, 6], [18, 3.5]];
 put("ads", ads, ([n, k], i) => `<label class="sl" for="ad${i}" style="--k:${k}"><span>${n}</span><output id="adO${i}"></output><input id="ad${i}" type="range" min="0" max="100" value="${[60, 20, 20][i]}"></label><div class="meter" style="--k:${k}"><i id="adB${i}"></i></div>`);
-const sale = (i, s) => market[i][0] * (1 - Math.exp(-s / market[i][1]));
+const sale = (i, s) => demand[i][0] * (1 - Math.exp(-s / demand[i][1]));
 const jt = n => "Rp " + n.toLocaleString("id-ID", { maximumFractionDigits: 1 }) + " jt";
 function sim() {
   const T = +$("total").value, w = ads.map((_, i) => +$("ad" + i).value), sum = w[0] + w[1] + w[2];
@@ -113,16 +134,16 @@ function sim() {
     best = Math.max(best, sale(0, T * a / 50) + sale(1, T * b / 50) + sale(2, T * (50 - a - b) / 50));
   const score = Math.min(100, Math.round(total / best * 100));
   $("totalO").textContent = jt(T);
-  out.forEach((v, i) => { $("adO" + i).textContent = `${jt(spend[i])} jadi ${jt(v)}`; $("adB" + i).style.transform = `scaleX(${v / market[i][0]})`; });
+  out.forEach((v, i) => { $("adO" + i).textContent = `${jt(spend[i])} menjadi ${jt(v)}`; $("adB" + i).style.transform = `scaleX(${v / demand[i][0]})`; });
   $("rev").textContent = jt(total);
   $("roas").textContent = (sum ? total / T : 0).toLocaleString("id-ID", { maximumFractionDigits: 2 });
   $("score").textContent = score + "%";
-  const gain = spend.map((s, i) => market[i][0] / market[i][1] * Math.exp(-s / market[i][1]));
+  const gain = spend.map((s, i) => demand[i][0] / demand[i][1] * Math.exp(-s / demand[i][1]));
   const hi = gain.indexOf(Math.max(...gain)), lo = gain.map((g, i) => spend[i] > .05 ? g : 1e9), low = lo.indexOf(Math.min(...lo));
-  $("tip").textContent = !sum ? "Budget belum dibagi. Geser salah satu iklan." : score >= 99 ? "Pas. Pembagian ini sudah mendekati hasil terbaik." : `Coba pindahkan sebagian budget dari ${ads[low][0].toLowerCase()} ke ${ads[hi][0].toLowerCase()}.`;
+  $("tip").textContent = !sum ? "Anggaran belum dibagi. Geser salah satu iklan." : score >= 99 ? "Tepat. Pembagian ini sudah mendekati hasil terbaik." : `Coba pindahkan sebagian anggaran dari ${ads[low][0].toLowerCase()} ke ${ads[hi][0].toLowerCase()}.`;
 }
 $("iklan").addEventListener("input", sim);
-$("shuffle").onclick = () => { market = market.map(() => [12 + Math.random() * 28, 2 + Math.random() * 5]); sim(); };
+$("shuffle").onclick = () => { demand = demand.map(() => [12 + Math.random() * 28, 2 + Math.random() * 5]); sim(); };
 sim();
 
 /* Video */
@@ -142,7 +163,7 @@ group("list", pick); pick(0);
 put("day", day, ([t, d]) => `<label><input type="checkbox"><span><b>${t}</b>${d}</span></label>`);
 function dayLeft() {
   const n = $("day").querySelectorAll("input:not(:checked)").length;
-  $("left").textContent = n ? `${n} tugas lagi sebelum pulang.` : "Beres semua. Waktunya main padel.";
+  $("left").textContent = n ? `Tersisa ${n} tugas hari ini.` : "Semua selesai. Saatnya bermain padel.";
   return n;
 }
 $("day").onchange = () => { if (!dayLeft()) kick(18, -24); };
@@ -151,7 +172,7 @@ dayLeft();
 /* Chat */
 const say = (html, me) => { const p = document.createElement("p"); if (me) p.className = "me"; p.innerHTML = html; $("log").append(p); $("log").scrollTop = 1e6; };
 put("ask", chats, ([q]) => `<button>${q}</button>`);
-say("Halo, gw Galih. Mau tahu apa?");
+say("Halo, saya Galih. Apa yang ingin Anda ketahui?");
 group("ask", i => {
   const [q, a, app] = chats[i];
   say(q, true);
@@ -196,5 +217,4 @@ ball.onpointerup = ball.onpointercancel = e => {
 };
 ball.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); kick((Math.random() - .5) * 20, -20); } };
 
-if (!small.matches) { open_("ballop", false); open_("tentang", false); }
 draw(); kick(3, 0);
