@@ -51,5 +51,5 @@ const chats = [
   ["Apa pekerjaan Anda?", "Saya menangani digital marketing dan e-commerce BALLOP Indonesia, mulai dari iklan, promosi, dan stok hingga laporan.", "ballop"],
   ["Apa saja keahlian Anda?", "Marketplace, iklan digital, media sosial, materi promosi, serta pengelolaan kreator. Rinciannya dapat Anda lihat di sini.", "keahlian"],
   ["Boleh lihat hasil kerja Anda?", "Tentu. Salah satu toko mencatat penjualan Rp336,1 juta di Shopee pada 12 Desember 2026.", "bukti"],
-  ["Bagaimana cara menghubungi Anda?", 'Silakan kirim <a href="https://www.instagram.com/galihry.id/" target="_blank" rel="noopener">DM Instagram ke @galihry.id</a>.'],
+  ["Bagaimana cara menghubungi Anda?", 'Silakan hubungi saya lewat <a href="https://wa.me/6281915902719" target="_blank" rel="noopener">WhatsApp</a>, <a href="https://www.instagram.com/dgalihputra/" target="_blank" rel="noopener">Instagram</a>, atau <a href="mailto:akun.galih.putra@gmail.com">email</a>.'],
 ];

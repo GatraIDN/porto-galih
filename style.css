@@ -26,7 +26,7 @@ button.card:hover{transform:translateY(-3px)}
 #market2{margin:8px 0 4px;align-items:center}.card #market2 img{width:34px;height:34px}.card #market2 img[alt=Tokopedia]{width:104px;filter:brightness(.72)}
 .go{color:#164fb8;font-weight:600}
 .mini{display:flex;align-items:flex-end;gap:6px;height:39px}.mini i{width:26px;border-radius:6px;height:45%;background:#5aa9e0}.mini i:nth-child(2){height:70%;background:#3b82d6}.mini i:nth-child(3){height:100%;background:var(--blue)}
-.links{display:flex;gap:8px;margin-bottom:14px}.links a{flex:1;min-height:44px;display:grid;place-items:center;border-radius:99px;background:var(--blue);color:#fff;font-weight:600;text-decoration:none;font-size:15px}
+.links{display:grid;gap:8px;margin-bottom:14px}.links a{min-height:44px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 18px;border-radius:99px;background:var(--blue);color:#fff;text-decoration:none;font-size:15px}.links b{font-weight:600}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 h2{font-size:27px;line-height:1.12;letter-spacing:-.02em;font-weight:650;margin:0 0 12px;text-wrap:balance}
 h3{font-size:17px;margin:24px 0 10px}
@@ -110,8 +110,9 @@ details p{padding:0 16px 14px;margin:0}
 #day input{flex:none;width:24px;height:24px;accent-color:var(--blue)}
 #day b{display:block}#day :checked+span{opacity:.6;text-decoration:line-through}
 
-.log{display:flex;flex-direction:column;gap:8px;height:210px;overflow:auto}
-.log p{margin:0;padding:10px 14px;border-radius:16px 16px 16px 4px;background:var(--soft);max-width:85%;align-self:flex-start}
+.log{display:flex;flex-direction:column;gap:8px;height:170px;overflow:hidden auto}
+*{scrollbar-width:thin;scrollbar-color:#14202f40 transparent}
+.log p{flex:none;margin:0;padding:10px 14px;border-radius:16px 16px 16px 4px;background:var(--soft);max-width:85%;align-self:flex-start}
 .log p.me{background:var(--ink);color:#fff;border-radius:16px 16px 4px 16px;align-self:flex-end}
 .ask{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
 
